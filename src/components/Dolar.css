@@ -1,0 +1,190 @@
+/* ===== Dólar MX · estilos ===== */
+:root { color-scheme: light; }
+
+/* Anula los estilos por defecto de la plantilla de Vite (centrado raro, fondo oscuro, etc.) */
+html body {
+  display: block;
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #eef2f8;
+  color: #1b2733;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+html body #root {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.dx-app, .dx-app * { box-sizing: border-box; }
+.dx-app {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.dx-app h1, .dx-app h2, .dx-app h3, .dx-app p { margin: 0; line-height: 1.25; }
+.dx-stack > * + * { margin-top: 16px; }
+
+/* ----- Encabezado ----- */
+.dx-header { display: flex; align-items: center; gap: 12px; padding: 8px 4px 20px; }
+.dx-logo {
+  width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;
+  background: linear-gradient(135deg, #0d47a1, #42a5f5);
+  color: #fff; display: grid; place-items: center;
+  font-size: 24px; font-weight: 800;
+  box-shadow: 0 4px 12px rgba(21, 101, 192, .35);
+}
+.dx-brand-title { font-size: 22px; font-weight: 800; letter-spacing: -.3px; }
+.dx-brand-sub { font-size: 13px; color: #6b7a8c; }
+
+/* ----- Tarjetas ----- */
+.dx-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 6px 20px rgba(16, 24, 40, .06);
+}
+.dx-card-title {
+  font-size: 12px; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: #6b7a8c; margin-bottom: 14px;
+}
+.dx-section-title { font-size: 18px; font-weight: 700; }
+.dx-muted { color: #6b7a8c; font-size: 13px; }
+
+.dx-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .dx-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+/* ----- Precio principal ----- */
+.dx-hero {
+  background: linear-gradient(135deg, #0b3d91 0%, #1565c0 55%, #2196f3 100%);
+  color: #fff;
+  padding: 28px 24px;
+  text-align: center;
+}
+.dx-hero-label { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.dx-hero-price { font-size: clamp(46px, 12vw, 72px); font-weight: 800; letter-spacing: -1.5px; margin: 6px 0 12px; line-height: 1.05; }
+.dx-hero-price small { font-size: .38em; font-weight: 600; opacity: .8; letter-spacing: 0; margin-left: 6px; }
+.dx-hero-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 14px; }
+.dx-pill {
+  display: inline-block; padding: 6px 14px; border-radius: 999px;
+  background: rgba(255, 255, 255, .18); font-weight: 700; font-size: 14px;
+}
+.dx-hero-date { font-size: 13px; opacity: .85; }
+
+/* ----- Filas de datos ----- */
+.dx-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 11px 0; border-bottom: 1px solid #edf1f7;
+}
+.dx-row:last-of-type { border-bottom: 0; }
+.dx-row-label { font-size: 14px; color: #3d4b5c; }
+.dx-row-label small { display: block; color: #8896a8; font-size: 12px; }
+.dx-chip { padding: 4px 10px; border-radius: 999px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.dx-chip-high { background: #fdecea; color: #b3261e; }
+.dx-chip-low { background: #e6f4ea; color: #1e7d32; }
+
+/* ----- Barras ----- */
+.dx-bar-wrap { margin-top: 14px; }
+.dx-bar { position: relative; height: 10px; border-radius: 999px; background: linear-gradient(90deg, #66bb6a, #ffca28 50%, #ef5350); }
+.dx-bar-marker {
+  position: absolute; top: 50%; width: 18px; height: 18px; border-radius: 50%;
+  background: #fff; border: 4px solid #1b2733; transform: translate(-50%, -50%);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
+}
+.dx-bar-labels { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: #6b7a8c; }
+.dx-bar-text { margin-top: 10px; font-size: 14px; color: #3d4b5c; }
+
+/* ----- Rango esperado ----- */
+.dx-range { padding: 12px 0; border-bottom: 1px solid #edf1f7; }
+.dx-range:last-of-type { border-bottom: 0; }
+.dx-range-label { font-size: 13px; color: #6b7a8c; }
+.dx-range-value { font-size: 24px; font-weight: 800; letter-spacing: -.5px; }
+.dx-range-value span { color: #9aa7b8; font-weight: 600; margin: 0 4px; }
+
+/* ----- Riesgo ----- */
+.dx-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px; border-radius: 999px; font-weight: 800; font-size: 18px;
+}
+.dx-badge i { width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+.dx-badge-tranquila { background: #e6f4ea; color: #1e7d32; }
+.dx-badge-normal { background: #fff4d6; color: #a86a00; }
+.dx-badge-volátil { background: #fdecea; color: #b3261e; }
+.dx-risk-text { margin-top: 14px; font-size: 14px; color: #3d4b5c; }
+
+/* ----- Gráfica ----- */
+.dx-chart { width: 100%; height: 300px; margin-top: 12px; }
+@media (min-width: 700px) { .dx-chart { height: 420px; } }
+.dx-chart-note { margin-top: 10px; font-size: 12px; color: #6b7a8c; }
+
+/* ----- Alertas ----- */
+.dx-alert-item { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; border-bottom: 1px solid #edf1f7; cursor: pointer; }
+.dx-alert-item:last-of-type { border-bottom: 0; }
+.dx-alert-text strong { display: block; font-size: 15px; }
+.dx-alert-text span { font-size: 13px; color: #6b7a8c; }
+
+.dx-switch { position: relative; width: 50px; height: 30px; flex-shrink: 0; }
+.dx-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 2; }
+.dx-slider { position: absolute; inset: 0; background: #c5cfdb; border-radius: 999px; transition: background .2s; }
+.dx-slider::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px;
+  background: #fff; border-radius: 50%; transition: transform .2s; box-shadow: 0 1px 3px rgba(0, 0, 0, .3);
+}
+.dx-switch input:checked + .dx-slider { background: #1565c0; }
+.dx-switch input:checked + .dx-slider::after { transform: translateX(20px); }
+.dx-switch input:focus-visible + .dx-slider { outline: 3px solid #90caf9; outline-offset: 2px; }
+
+.dx-thresholds { display: flex; flex-wrap: wrap; gap: 12px; padding: 4px 0 14px; }
+.dx-field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 140px; font-size: 13px; color: #3d4b5c; }
+
+.dx-input, .dx-select {
+  width: 100%; min-height: 46px; padding: 8px 12px; font-size: 16px; font-family: inherit;
+  color: #1b2733; background: #f7f9fc; border: 1px solid #d3dbe6; border-radius: 12px;
+}
+.dx-input:focus, .dx-select:focus { outline: 3px solid #90caf9; border-color: #1565c0; background: #fff; }
+
+.dx-price-form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.dx-price-form .dx-select { flex: 2 1 170px; }
+.dx-price-form .dx-input { flex: 1 1 110px; }
+
+.dx-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.dx-tag {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px;
+  background: #e3f2fd; color: #0d3c6e; border-radius: 999px; font-size: 14px; font-weight: 600;
+}
+.dx-tag button {
+  width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(13, 60, 110, .12); color: #0d3c6e; font-size: 16px; line-height: 1; cursor: pointer;
+}
+
+/* ----- Botones ----- */
+.dx-btn {
+  min-height: 46px; padding: 10px 20px; font-size: 15px; font-weight: 700; font-family: inherit;
+  border-radius: 12px; cursor: pointer; border: 1px solid transparent; transition: filter .15s, transform .05s;
+}
+.dx-btn:active { transform: scale(.98); }
+.dx-btn:disabled { opacity: .55; cursor: not-allowed; }
+.dx-btn-primary { background: #1565c0; color: #fff; }
+.dx-btn-primary:hover:not(:disabled) { filter: brightness(1.1); }
+.dx-btn-secondary { background: #fff; color: #1565c0; border-color: #1565c0; }
+.dx-btn-ghost { background: transparent; color: #b3261e; border-color: transparent; }
+.dx-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.dx-actions .dx-btn { flex: 1 1 150px; }
+
+.dx-info-box { background: #fff8e1; color: #6b4e00; padding: 12px 14px; border-radius: 12px; font-size: 14px; margin-bottom: 8px; }
+
+/* ----- Pie ----- */
+.dx-footer { margin-top: 24px; text-align: center; font-size: 12px; color: #6b7a8c; padding: 0 12px; }
+
+/* ----- Ajustes para celular ----- */
+@media (max-width: 480px) {
+  .dx-app { padding-left: 12px; padding-right: 12px; }
+  .dx-card { padding: 16px; border-radius: 16px; }
+  .dx-hero { padding: 22px 16px; }
+  .dx-range-value { font-size: 22px; }
+}
