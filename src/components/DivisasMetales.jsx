@@ -5,6 +5,15 @@ import Aviso from "./Aviso";
 const peso = (n, dec = 2) =>
   n == null ? "—" : `$${n.toLocaleString("es-MX", { minimumFractionDigits: dec, maximumFractionDigits: dec })}`;
 
+const KILATES_ORO = [
+  { id: "24k", nombre: "Oro 24k", pureza: "99.9% puro", factor: 1.0, uso: "Inversión / Lingotes" },
+  { id: "18k", nombre: "Oro 18k", pureza: "75.0% oro", factor: 0.75, uso: "Joyería fina" },
+  { id: "14k", nombre: "Oro 14k", pureza: "58.5% oro", factor: 0.585, uso: "Estándar México" },
+  { id: "10k", nombre: "Oro 10k", pureza: "41.7% oro", factor: 0.417, uso: "Joyería comercial" },
+];
+
+const FACTOR_CAMBIO = 0.80;
+
 function Cambio({ pct }) {
   if (pct == null) return <span className="dx-chg dx-chg-nd">Sin dato previo</span>;
   const sube = pct >= 0;
@@ -41,7 +50,7 @@ function DivisasMetales() {
         .catch(() => setError(true));
 
     cargar();
-    const timer = setInterval(cargar, 5 * 60 * 1000); // se actualiza solo cada 5 minutos
+    const timer = setInterval(cargar, 5 * 60 * 1000);
     return () => clearInterval(timer);
   }, [intento]);
 
@@ -56,17 +65,30 @@ function DivisasMetales() {
 
   const { divisas, metales, referencias } = datos;
 
+  const oro = metales.find(
+    (m) => m.codigo?.toUpperCase() === "XAU" || m.nombre?.toLowerCase().includes("oro")
+  );
+  const gramo24k = oro?.mxn_gramo ?? null;
+
   return (
     <section className="dx-card">
       <div className="dx-card-head">
         <h2 className="dx-section-title">Divisas y metales</h2>
         <div className="dx-tabs" role="tablist">
-          <button role="tab" aria-selected={pestana === "divisas"}
-            className={`dx-tab ${pestana === "divisas" ? "dx-tab-on" : ""}`} onClick={() => setPestana("divisas")}>
+          <button
+            role="tab"
+            aria-selected={pestana === "divisas"}
+            className={`dx-tab ${pestana === "divisas" ? "dx-tab-on" : ""}`}
+            onClick={() => setPestana("divisas")}
+          >
             Divisas
           </button>
-          <button role="tab" aria-selected={pestana === "metales"}
-            className={`dx-tab ${pestana === "metales" ? "dx-tab-on" : ""}`} onClick={() => setPestana("metales")}>
+          <button
+            role="tab"
+            aria-selected={pestana === "metales"}
+            className={`dx-tab ${pestana === "metales" ? "dx-tab-on" : ""}`}
+            onClick={() => setPestana("metales")}
+          >
             Oro y plata
           </button>
         </div>
@@ -125,6 +147,41 @@ function DivisasMetales() {
             </div>
           )}
 
+          {gramo24k != null && (
+            <div className="dx-refs">
+              <h3 className="dx-card-title">Oro por kilataje (precio por gramo)</h3>
+              <p className="dx-muted">
+                Valor del metal fino y referencia estimada si vendes o empeñas joyería.
+              </p>
+
+              <div className="dx-quote-grid dx-karat-grid">
+                {KILATES_ORO.map((k) => {
+                  const valorPuro = gramo24k * k.factor;
+                  const valorCambio = valorPuro * FACTOR_CAMBIO;
+                  return (
+                    <div className="dx-quote" key={k.id}>
+                      <div className="dx-karat-head">
+                        <div className="dx-quote-name">{k.nombre}</div>
+                        <span className="dx-karat-badge">{k.pureza}</span>
+                      </div>
+                      <div className="dx-quote-price">
+                        {peso(valorPuro)} <small className="dx-unit">/ g</small>
+                      </div>
+                      <Cambio pct={oro.cambio_pct} />
+                      <div className="dx-metal-rows">
+                        <div>
+                          <span>Cambio / empeño est.</span>
+                          <strong>{peso(valorCambio)}</strong>
+                        </div>
+                      </div>
+                      <div className="dx-quote-src">{k.uso}</div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           {(referencias.centenario_mxn || referencias.onza_plata_mxn) && (
             <div className="dx-refs">
               <h3 className="dx-card-title">Monedas de referencia</h3>
@@ -144,7 +201,9 @@ function DivisasMetales() {
                   <strong>{peso(referencias.onza_plata_mxn)}</strong>
                 </div>
               )}
-              <p className="dx-muted">Es el valor del metal contenido. Al comprar o vender, el precio incluye el margen del vendedor.</p>
+              <p className="dx-muted">
+                Es el valor del metal contenido. Al comprar o vender, el precio incluye el margen del vendedor.
+              </p>
             </div>
           )}
         </>

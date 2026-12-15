@@ -30,8 +30,12 @@ html body #root {
 .dx-app h1, .dx-app h2, .dx-app h3, .dx-app p { margin: 0; line-height: 1.25; }
 .dx-stack > * + * { margin-top: 16px; }
 
-/* ----- Encabezado ----- */
+/* ----- Encabezado y navegación ----- */
 .dx-header { display: flex; align-items: center; gap: 12px; padding: 8px 4px 20px; }
+.dx-header-nav { justify-content: space-between; flex-wrap: wrap; }
+.dx-brand { display: flex; align-items: center; gap: 12px; }
+.dx-main-tabs { background: #dfe6f0; }
+
 .dx-logo {
   width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;
   background: linear-gradient(135deg, #0d47a1, #42a5f5);
@@ -210,6 +214,43 @@ html body #root {
 .dx-metal-rows span { color: #6b7a8c; }
 .dx-refs { margin-top: 18px; }
 .dx-legend { margin-top: 16px; font-size: 12px; color: #6b7a8c; }
+
+/* ----- Kilatajes de oro ----- */
+.dx-karat-grid { grid-template-columns: repeat(2, 1fr); }
+.dx-karat-head { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 6px; }
+.dx-karat-badge {
+  font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  background: #fff4d6; color: #a86a00;
+}
+.dx-unit { font-size: 13px; font-weight: 600; color: #6b7a8c; }
+
+/* ----- Semáforo de decisión y calculadoras ----- */
+.dx-decision { border-left: 6px solid transparent; padding: 16px 20px; }
+.dx-decision-head { display: flex; align-items: center; gap: 8px; font-size: 16px; margin-bottom: 4px; }
+.dx-decision p { font-size: 14px; color: #3d4b5c; }
+.dx-decision-good { background: #f1f8f3; border-left-color: #1e7d32; }
+.dx-decision-good strong { color: #1e7d32; }
+.dx-decision-mid { background: #fffdf5; border-left-color: #d98200; }
+.dx-decision-mid strong { color: #a86a00; }
+.dx-decision-high { background: #fdf4f3; border-left-color: #b3261e; }
+.dx-decision-high strong { color: #b3261e; }
+
+.dx-real-grid { display: grid; gap: 10px; grid-template-columns: 1fr; }
+@media (min-width: 700px) {
+  .dx-real-grid { grid-template-columns: repeat(3, 1fr); }
+  .dx-real-grid-2 { grid-template-columns: repeat(2, 1fr); }
+}
+.dx-real-item {
+  display: flex; flex-direction: column; gap: 4px; padding: 14px;
+  border-radius: 12px; background: #f7f9fc; border: 1px solid #e3e9f1;
+}
+.dx-real-item-main { background: #eef5ff; border-color: #b6d4fe; }
+.dx-real-item-gold { background: #fffbf0; border-color: #ffe082; }
+.dx-real-item span { font-size: 12px; color: #4a5a6e; font-weight: 600; }
+.dx-real-item strong { font-size: 22px; font-weight: 800; color: #1b2733; }
+.dx-real-item-main strong { color: #0b3d91; }
+.dx-real-item-gold strong { color: #9a5b00; }
+.dx-real-item small { font-size: 11px; color: #6b7a8c; }
 
 /* ----- Pie ----- */
 .dx-footer { margin-top: 24px; text-align: center; font-size: 12px; color: #6b7a8c; padding: 0 12px; }

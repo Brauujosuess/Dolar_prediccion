@@ -1,25 +1,62 @@
+import { useState } from "react";
 import "./Dolar.css";
 import PanelDolar from "./PanelDolar";
 import DivisasMetales from "./DivisasMetales";
 import GraficaDolar from "./GraficaDolar";
 import Alertas from "./Alertas";
+import Herramientas from "./Herramientas";
+import ConversorDivisas from "./ConversorDivisas";
 
 function Dolar() {
+  const [seccion, setSeccion] = useState("inicio");
+
   return (
     <div className="dx-app">
-      <header className="dx-header">
-        <div className="dx-logo">$</div>
-        <div>
-          <h1 className="dx-brand-title">Dólar MX</h1>
-          <div className="dx-brand-sub">Tipo de cambio FIX · Banxico</div>
+      <header className="dx-header dx-header-nav">
+        <div className="dx-brand">
+          <div className="dx-logo">$</div>
+          <div>
+            <h1 className="dx-brand-title">Dólar MX</h1>
+            <div className="dx-brand-sub">Tipo de cambio FIX · Banxico</div>
+          </div>
         </div>
+
+        <nav className="dx-tabs dx-main-tabs" aria-label="Secciones principales">
+          <button
+            type="button"
+            className={`dx-tab ${seccion === "inicio" ? "dx-tab-on" : ""}`}
+            onClick={() => setSeccion("inicio")}
+          >
+            Inicio
+          </button>
+          <button
+            type="button"
+            className={`dx-tab ${seccion === "calculadora" ? "dx-tab-on" : ""}`}
+            onClick={() => setSeccion("calculadora")}
+          >
+            Calculadora
+          </button>
+          <button
+            type="button"
+            className={`dx-tab ${seccion === "conversor" ? "dx-tab-on" : ""}`}
+            onClick={() => setSeccion("conversor")}
+          >
+            Conversor
+          </button>
+        </nav>
       </header>
 
       <main className="dx-stack">
-        <PanelDolar />
-        <DivisasMetales />
-        <GraficaDolar />
-        <Alertas />
+        {seccion === "inicio" && (
+          <>
+            <PanelDolar />
+            <DivisasMetales />
+            <GraficaDolar />
+            <Alertas />
+          </>
+        )}
+        {seccion === "calculadora" && <Herramientas />}
+        {seccion === "conversor" && <ConversorDivisas />}
       </main>
 
       <footer className="dx-footer">
