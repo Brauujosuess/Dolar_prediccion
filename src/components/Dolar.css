@@ -178,6 +178,39 @@ html body #root {
 
 .dx-info-box { background: #fff8e1; color: #6b4e00; padding: 12px 14px; border-radius: 12px; font-size: 14px; margin-bottom: 8px; }
 
+/* ----- Divisas y metales ----- */
+.dx-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.dx-tabs { display: inline-flex; background: #eef2f8; border-radius: 12px; padding: 4px; }
+.dx-tab {
+  min-height: 38px; padding: 6px 16px; border: 0; border-radius: 9px; background: transparent;
+  color: #4a5a6e; font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer;
+}
+.dx-tab-on { background: #fff; color: #1565c0; box-shadow: 0 1px 4px rgba(16, 24, 40, .15); }
+
+.dx-quote-grid { display: grid; gap: 12px; margin-top: 14px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 700px) { .dx-quote-grid { grid-template-columns: repeat(3, 1fr); } }
+.dx-metal-grid { grid-template-columns: 1fr; }
+@media (min-width: 700px) { .dx-metal-grid { grid-template-columns: repeat(2, 1fr); } }
+.dx-quote {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  padding: 14px; border: 1px solid #e3e9f1; border-radius: 14px; background: #fbfcfe;
+}
+.dx-quote-top { display: flex; align-items: center; gap: 10px; }
+.dx-flag { font-size: 28px; line-height: 1; }
+.dx-quote-name { font-weight: 800; font-size: 15px; }
+.dx-quote-sub { font-size: 12px; color: #6b7a8c; }
+.dx-quote-price { font-size: 24px; font-weight: 800; letter-spacing: -.5px; margin-top: 4px; }
+.dx-quote-src { font-size: 11px; color: #8896a8; }
+.dx-chg { font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.dx-chg-up { background: #fdecea; color: #b3261e; }
+.dx-chg-down { background: #e6f4ea; color: #1e7d32; }
+.dx-chg-nd { background: #eef2f8; color: #6b7a8c; font-weight: 600; font-size: 12px; }
+.dx-metal-rows { width: 100%; margin-top: 8px; border-top: 1px solid #e3e9f1; padding-top: 8px; font-size: 14px; }
+.dx-metal-rows div { display: flex; justify-content: space-between; padding: 3px 0; }
+.dx-metal-rows span { color: #6b7a8c; }
+.dx-refs { margin-top: 18px; }
+.dx-legend { margin-top: 16px; font-size: 12px; color: #6b7a8c; }
+
 /* ----- Pie ----- */
 .dx-footer { margin-top: 24px; text-align: center; font-size: 12px; color: #6b7a8c; padding: 0 12px; }
 

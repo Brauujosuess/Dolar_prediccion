@@ -62,10 +62,28 @@ export function construirDatos(diario, sigmaDiaria) {
   return datos;
 }
 
+function useMovil(px = 600) {
+  const consulta = `(max-width: ${px}px)`;
+  const [movil, setMovil] = useState(() => window.matchMedia(consulta).matches);
+  useEffect(() => {
+    const q = window.matchMedia(consulta);
+    const al = (e) => setMovil(e.matches);
+    q.addEventListener("change", al);
+    return () => q.removeEventListener("change", al);
+  }, [consulta]);
+  return movil;
+}
+
+const fechaCorta = (f) =>
+  new Date(`${f}T12:00:00`).toLocaleDateString("es-MX", { day: "numeric", month: "short" });
+const fechaLarga = (f) =>
+  new Date(`${f}T12:00:00`).toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" });
+
 function GraficaDolar() {
   const [datos, setDatos] = useState(null);
   const [error, setError] = useState(false);
   const [intento, setIntento] = useState(0);
+  const movil = useMovil();
 
   const reintentar = () => {
     setError(false);
@@ -100,48 +118,52 @@ function GraficaDolar() {
   }
   if (!datos) return <Aviso tipo="cargando" titulo="Cargando gráfica..." />;
 
-  const formatoPeso = (v) => (typeof v === "number" ? `$${v.toFixed(2)}` : v);
+  const peso = (v) => (typeof v === "number" ? `$${v.toFixed(2)}` : v);
+  const tam = movil ? 11 : 12;
 
   return (
-    <div style={{ marginBottom: 32 }}>
-      <h2>Último año y rango esperado a 20 días</h2>
-      <div style={{ width: "100%", height: 420 }}>
+    <section className="dx-card">
+      <h2 className="dx-section-title">Último año y rango esperado</h2>
+      <p className="dx-muted">La zona azul de la derecha es el rango probable de los próximos 20 días hábiles.</p>
+
+      <div className="dx-chart">
         <ResponsiveContainer>
-          <ComposedChart data={datos} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="fecha" minTickGap={50} tick={{ fontSize: 12 }} />
+          <ComposedChart data={datos} margin={{ top: 8, right: movil ? 4 : 16, left: 0, bottom: 0 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#e3e9f1" />
+            <XAxis
+              dataKey="fecha"
+              tickFormatter={fechaCorta}
+              minTickGap={movil ? 36 : 56}
+              tick={{ fontSize: tam, fill: "#6b7a8c" }}
+              tickLine={false}
+            />
             <YAxis
+              width={movil ? 40 : 52}
               domain={[(min) => Math.floor(min), (max) => Math.ceil(max)]}
               tickFormatter={(v) => `$${v}`}
+              tick={{ fontSize: tam, fill: "#6b7a8c" }}
+              tickLine={false}
+              axisLine={false}
             />
             <Tooltip
+              labelFormatter={fechaLarga}
               formatter={(valor, nombre) =>
-                Array.isArray(valor)
-                  ? [`${formatoPeso(valor[0])} a ${formatoPeso(valor[1])}`, nombre]
-                  : [formatoPeso(valor), nombre]
+                Array.isArray(valor) ? [`${peso(valor[0])} a ${peso(valor[1])}`, nombre] : [peso(valor), nombre]
               }
+              contentStyle={{ borderRadius: 12, border: "1px solid #e3e9f1", fontSize: 13 }}
             />
-            <Legend />
-            <Area
-              type="monotone"
-              dataKey="banda"
-              name="Rango esperado (80%)"
-              stroke="none"
-              fill="#90caf9"
-              fillOpacity={0.45}
-              connectNulls
-            />
-            <Line type="monotone" dataKey="precio" name="Dólar" stroke="#1565c0" dot={false} strokeWidth={2} />
-            <Line type="monotone" dataKey="m20" name="Promedio 20 días" stroke="#f9a825" dot={false} />
-            <Line type="monotone" dataKey="m60" name="Promedio 60 días" stroke="#c62828" dot={false} />
+            <Legend wrapperStyle={{ fontSize: tam, paddingTop: 8 }} />
+            <Area type="monotone" dataKey="banda" name="Rango esperado (80%)" stroke="none"
+              fill="#90caf9" fillOpacity={0.5} connectNulls />
+            <Line type="monotone" dataKey="precio" name="Dólar" stroke="#1565c0" dot={false} strokeWidth={2.5} />
+            <Line type="monotone" dataKey="m20" name="Prom. 20 días" stroke="#f9a825" dot={false} strokeWidth={1.5} />
+            <Line type="monotone" dataKey="m60" name="Prom. 60 días" stroke="#c62828" dot={false} strokeWidth={1.5} />
           </ComposedChart>
         </ResponsiveContainer>
       </div>
-      <small>
-        La zona azul a la derecha es el rango donde el dólar estaría con ~80% de probabilidad histórica.
-        No es una predicción de hacia dónde irá.
-      </small>
-    </div>
+
+      <p className="dx-chart-note">No es una predicción de hacia dónde irá el dólar.</p>
+    </section>
   );
 }
 

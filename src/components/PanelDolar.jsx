@@ -2,20 +2,9 @@ import { useEffect, useState } from "react";
 import { API } from "./config";
 import Aviso from "./Aviso";
 
-const COLOR_NIVEL = {
-  tranquila: "#2e7d32",
-  normal: "#f9a825",
-  "volátil": "#c62828",
-};
-
-function Tarjeta({ titulo, children }) {
-  return (
-    <div style={{ border: "1px solid #ccc", borderRadius: 8, padding: 16, minWidth: 220, flex: 1 }}>
-      <h3 style={{ margin: "0 0 8px" }}>{titulo}</h3>
-      {children}
-    </div>
-  );
-}
+const signo = (n) => (n > 0 ? "+" : "");
+const fechaLarga = (f) =>
+  new Date(`${f}T12:00:00`).toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" });
 
 function PanelDolar() {
   const [panel, setPanel] = useState(null);
@@ -49,63 +38,97 @@ function PanelDolar() {
   if (!panel) return <Aviso tipo="cargando" titulo="Cargando panel..." />;
 
   const { precio, fecha, cambio_1d_pct, medias, ultimo_anio, volatilidad, rangos } = panel;
-  const signo = (n) => (n > 0 ? "+" : "");
-  const color = COLOR_NIVEL[volatilidad.nivel];
+  const posicion = Math.min(100, Math.max(0, ultimo_anio.posicion_pct));
+  const percentil = Math.min(100, Math.max(0, volatilidad.percentil_5_anios));
+  const chip = (n) => (n >= 0 ? "dx-chip dx-chip-high" : "dx-chip dx-chip-low");
 
   return (
-    <div style={{ marginBottom: 32 }}>
-      <h2>Panel del dólar</h2>
-      <p>
-        <strong style={{ fontSize: 32 }}>${precio.toFixed(4)}</strong> MXN &nbsp;
-        <span style={{ color: cambio_1d_pct >= 0 ? "#c62828" : "#2e7d32" }}>
-          {signo(cambio_1d_pct)}{cambio_1d_pct.toFixed(2)}% vs. día anterior
-        </span>
-        <br />
-        <small>Dato de Banxico (FIX) del {fecha}</small>
-      </p>
-
-      <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-        <Tarjeta titulo="¿Caro o barato hoy?">
-          <p>
-            Vs. promedio de 20 días (${medias.m20.toFixed(2)}):{" "}
-            <strong>{signo(medias.dist_m20_pct)}{medias.dist_m20_pct.toFixed(1)}%</strong>
-          </p>
-          <p>
-            Vs. promedio de 60 días (${medias.m60.toFixed(2)}):{" "}
-            <strong>{signo(medias.dist_m60_pct)}{medias.dist_m60_pct.toFixed(1)}%</strong>
-          </p>
-          <p>
-            Rango del último año: ${ultimo_anio.min.toFixed(2)} a ${ultimo_anio.max.toFixed(2)}.
-            Hoy está en el <strong>{ultimo_anio.posicion_pct.toFixed(0)}%</strong> de ese rango.
-          </p>
-        </Tarjeta>
-
-        <Tarjeta titulo="Rango esperado">
-          {rangos.map((r) => (
-            <p key={r.dias}>
-              En {r.dias} días: <strong>${r.bajo.toFixed(2)} a ${r.alto.toFixed(2)}</strong>
-            </p>
-          ))}
-          <small>Con ~80% de probabilidad histórica. No indica hacia dónde irá el dólar.</small>
-        </Tarjeta>
-
-        <Tarjeta titulo="Nivel de riesgo">
-          <p style={{ fontSize: 24, margin: "0 0 8px", color, fontWeight: "bold" }}>
-            Semana {volatilidad.nivel}
-          </p>
-          <p>
-            Movimiento diario típico: {volatilidad.diaria_pct.toFixed(2)}%
-            <br />
-            Más volátil que el {volatilidad.percentil_5_anios.toFixed(0)}% de los últimos 5 años.
-          </p>
-        </Tarjeta>
+    <div className="dx-stack">
+      <div className="dx-card dx-hero">
+        <div className="dx-hero-label">Dólar FIX · pesos por dólar</div>
+        <div className="dx-hero-price">
+          ${precio.toFixed(4)}
+          <small>MXN</small>
+        </div>
+        <div className="dx-hero-row">
+          <span className="dx-pill">
+            {cambio_1d_pct >= 0 ? "▲" : "▼"} {signo(cambio_1d_pct)}
+            {cambio_1d_pct.toFixed(2)}% vs. día anterior
+          </span>
+          <span className="dx-hero-date">Dato de Banxico del {fechaLarga(fecha)}</span>
+        </div>
       </div>
 
-      <p style={{ marginTop: 16 }}>
-        <small>
-          Herramienta informativa basada en datos históricos. No es una recomendación de compra o venta.
-        </small>
-      </p>
+      <div className="dx-grid dx-grid-3">
+        <div className="dx-card">
+          <h3 className="dx-card-title">¿Caro o barato hoy?</h3>
+          <div className="dx-row">
+            <div className="dx-row-label">
+              Vs. promedio de 20 días <small>${medias.m20.toFixed(2)}</small>
+            </div>
+            <span className={chip(medias.dist_m20_pct)}>
+              {signo(medias.dist_m20_pct)}{medias.dist_m20_pct.toFixed(1)}%
+            </span>
+          </div>
+          <div className="dx-row">
+            <div className="dx-row-label">
+              Vs. promedio de 60 días <small>${medias.m60.toFixed(2)}</small>
+            </div>
+            <span className={chip(medias.dist_m60_pct)}>
+              {signo(medias.dist_m60_pct)}{medias.dist_m60_pct.toFixed(1)}%
+            </span>
+          </div>
+          <div className="dx-bar-wrap">
+            <div className="dx-bar">
+              <div className="dx-bar-marker" style={{ left: `${posicion}%` }} />
+            </div>
+            <div className="dx-bar-labels">
+              <span>${ultimo_anio.min.toFixed(2)}</span>
+              <span>Rango del último año</span>
+              <span>${ultimo_anio.max.toFixed(2)}</span>
+            </div>
+            <p className="dx-bar-text">
+              Hoy está en el <strong>{ultimo_anio.posicion_pct.toFixed(0)}%</strong> de ese rango.
+            </p>
+          </div>
+        </div>
+
+        <div className="dx-card">
+          <h3 className="dx-card-title">Rango esperado</h3>
+          {rangos.map((r) => (
+            <div className="dx-range" key={r.dias}>
+              <div className="dx-range-label">En {r.dias} días</div>
+              <div className="dx-range-value">
+                ${r.bajo.toFixed(2)}<span>–</span>${r.alto.toFixed(2)}
+              </div>
+            </div>
+          ))}
+          <p className="dx-muted">Con ~80% de probabilidad histórica. No indica hacia dónde irá el dólar.</p>
+        </div>
+
+        <div className="dx-card">
+          <h3 className="dx-card-title">Nivel de riesgo</h3>
+          <span className={`dx-badge dx-badge-${volatilidad.nivel}`}>
+            <i />
+            Semana {volatilidad.nivel}
+          </span>
+          <p className="dx-risk-text">
+            Movimiento diario típico: <strong>{volatilidad.diaria_pct.toFixed(2)}%</strong>
+            <br />
+            Más volátil que el {percentil.toFixed(0)}% de los últimos 5 años.
+          </p>
+          <div className="dx-bar-wrap">
+            <div className="dx-bar">
+              <div className="dx-bar-marker" style={{ left: `${percentil}%` }} />
+            </div>
+            <div className="dx-bar-labels">
+              <span>Tranquila</span>
+              <span>Normal</span>
+              <span>Volátil</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

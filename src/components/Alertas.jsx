@@ -151,88 +151,97 @@ function Alertas() {
 
   const quitarPrecio = (i) => cambiar("precios", prefs.precios.filter((_, k) => k !== i));
 
-  const campo = { fontSize: 16, padding: 6 };
-  const fila = { display: "flex", alignItems: "center", gap: 8, margin: "10px 0", flexWrap: "wrap" };
-
   if (!soportado) {
     return (
-      <div>
-        <h2>Alertas</h2>
-        <p>
+      <section className="dx-card">
+        <h2 className="dx-section-title">Alertas</h2>
+        <Aviso tipo="info">
           Este navegador no admite notificaciones.
           {esIOS && " En iPhone necesitas iOS 16.4 o superior y abrir la app desde la pantalla de inicio."}
-        </p>
-      </div>
+        </Aviso>
+      </section>
     );
   }
 
+  const Interruptor = ({ campo, titulo, detalle }) => (
+    <label className="dx-alert-item">
+      <div className="dx-alert-text">
+        <strong>{titulo}</strong>
+        <span>{detalle}</span>
+      </div>
+      <span className="dx-switch">
+        <input type="checkbox" checked={prefs[campo]} onChange={(e) => cambiar(campo, e.target.checked)} />
+        <span className="dx-slider" />
+      </span>
+    </label>
+  );
+
   return (
-    <div style={{ border: "1px solid #ccc", borderRadius: 8, padding: 16, marginBottom: 32 }}>
-      <h2 style={{ marginTop: 0 }}>Alertas</h2>
+    <section className="dx-card">
+      <h2 className="dx-section-title">Alertas</h2>
+      <p className="dx-muted">Recibe un aviso en este dispositivo cuando pase algo que te interesa.</p>
 
       {esIOS && !instalada && (
-        <p style={{ background: "#fff8e1", padding: 8, borderRadius: 6 }}>
-          En iPhone, primero agrega esta app a la pantalla de inicio (Compartir, y luego "Agregar a pantalla
-          de inicio") y ábrela desde ahí. Si no, las notificaciones no funcionan.
-        </p>
-      )}
-
-      <label style={fila}>
-        <input type="checkbox" checked={prefs.resumenDiario} onChange={(e) => cambiar("resumenDiario", e.target.checked)} />
-        Resumen diario con el precio del día
-      </label>
-
-      <label style={fila}>
-        <input type="checkbox" checked={prefs.baratoCaro} onChange={(e) => cambiar("baratoCaro", e.target.checked)} />
-        Avisarme cuando esté barato o caro frente a su promedio de 60 días
-      </label>
-      {prefs.baratoCaro && (
-        <div style={{ ...fila, marginLeft: 24 }}>
-          <span>Barato si está</span>
-          <input type="number" min="0.5" step="0.5" value={prefs.umbralBarato} style={{ ...campo, width: 70 }}
-            onChange={(e) => cambiar("umbralBarato", e.target.value)} />
-          <span>% o más por debajo. Caro si está</span>
-          <input type="number" min="0.5" step="0.5" value={prefs.umbralCaro} style={{ ...campo, width: 70 }}
-            onChange={(e) => cambiar("umbralCaro", e.target.value)} />
-          <span>% o más por encima.</span>
+        <div className="dx-info-box">
+          En iPhone, primero agrega esta app a la pantalla de inicio (Compartir, y luego «Agregar a pantalla de
+          inicio») y ábrela desde ahí. Si no, las notificaciones no funcionan.
         </div>
       )}
 
-      <label style={fila}>
-        <input type="checkbox" checked={prefs.volatilidad} onChange={(e) => cambiar("volatilidad", e.target.checked)} />
-        Avisarme cuando la volatilidad suba (semana riesgosa)
-      </label>
+      <Interruptor campo="resumenDiario" titulo="Resumen diario" detalle="El precio del día y el rango a 5 días" />
 
-      <h3>Precios que me interesan</h3>
-      <div style={fila}>
-        <select value={nuevoTipo} onChange={(e) => setNuevoTipo(e.target.value)} style={campo}>
+      <Interruptor campo="baratoCaro" titulo="Barato o caro"
+        detalle="Cuando el dólar se aleje de su promedio de 60 días" />
+      {prefs.baratoCaro && (
+        <div className="dx-thresholds">
+          <label className="dx-field">
+            Barato si está a (% o más por debajo)
+            <input className="dx-input" type="number" inputMode="decimal" min="0.5" step="0.5"
+              value={prefs.umbralBarato} onChange={(e) => cambiar("umbralBarato", e.target.value)} />
+          </label>
+          <label className="dx-field">
+            Caro si está a (% o más por encima)
+            <input className="dx-input" type="number" inputMode="decimal" min="0.5" step="0.5"
+              value={prefs.umbralCaro} onChange={(e) => cambiar("umbralCaro", e.target.value)} />
+          </label>
+        </div>
+      )}
+
+      <Interruptor campo="volatilidad" titulo="Semana riesgosa" detalle="Cuando la volatilidad suba" />
+
+      <h3 className="dx-card-title" style={{ marginTop: 20 }}>Precios que me interesan</h3>
+      <div className="dx-price-form">
+        <select className="dx-select" value={nuevoTipo} onChange={(e) => setNuevoTipo(e.target.value)}>
           <option value="debajo">Avisar si baja de</option>
           <option value="encima">Avisar si sube de</option>
         </select>
-        <input type="number" step="0.01" placeholder="19.50" value={nuevoPrecio} style={{ ...campo, width: 100 }}
-          onChange={(e) => setNuevoPrecio(e.target.value)} />
-        <button onClick={agregarPrecio} style={campo}>Agregar</button>
+        <input className="dx-input" type="number" inputMode="decimal" step="0.01" placeholder="19.50"
+          value={nuevoPrecio} onChange={(e) => setNuevoPrecio(e.target.value)} />
+        <button className="dx-btn dx-btn-secondary" onClick={agregarPrecio}>Agregar</button>
       </div>
-      {prefs.precios.length === 0 && <small>Aún no agregas ningún precio.</small>}
-      <ul>
-        {prefs.precios.map((p, i) => (
-          <li key={`${p.tipo}${p.precio}`}>
-            {p.tipo === "debajo" ? "Si baja de" : "Si sube de"} ${Number(p.precio).toFixed(2)}{" "}
-            <button onClick={() => quitarPrecio(i)}>Quitar</button>
-          </li>
-        ))}
-      </ul>
+      {prefs.precios.length === 0 ? (
+        <p className="dx-muted" style={{ marginTop: 10 }}>Aún no agregas ningún precio.</p>
+      ) : (
+        <div className="dx-chips">
+          {prefs.precios.map((p, i) => (
+            <span className="dx-tag" key={`${p.tipo}${p.precio}`}>
+              {p.tipo === "debajo" ? "Baja de" : "Sube de"} ${Number(p.precio).toFixed(2)}
+              <button onClick={() => quitarPrecio(i)} aria-label="Quitar precio">×</button>
+            </span>
+          ))}
+        </div>
+      )}
 
-      <div style={fila}>
+      <div className="dx-actions">
         {!suscrito ? (
-          <button onClick={activar} disabled={ocupado} style={{ ...campo, fontWeight: "bold" }}>
+          <button className="dx-btn dx-btn-primary" onClick={activar} disabled={ocupado}>
             Activar alertas en este dispositivo
           </button>
         ) : (
           <>
-            <button onClick={guardar} disabled={ocupado} style={{ ...campo, fontWeight: "bold" }}>Guardar alertas</button>
-            <button onClick={probar} disabled={ocupado} style={campo}>Enviar prueba</button>
-            <button onClick={desactivar} disabled={ocupado} style={campo}>Desactivar</button>
+            <button className="dx-btn dx-btn-primary" onClick={guardar} disabled={ocupado}>Guardar alertas</button>
+            <button className="dx-btn dx-btn-secondary" onClick={probar} disabled={ocupado}>Enviar prueba</button>
+            <button className="dx-btn dx-btn-ghost" onClick={desactivar} disabled={ocupado}>Desactivar</button>
           </>
         )}
       </div>
@@ -243,11 +252,7 @@ function Alertas() {
           {mensaje}
         </Aviso>
       )}
-      <small>
-        Son reglas que tú defines sobre datos históricos de Banxico. No son una predicción ni una recomendación
-        de compra o venta.
-      </small>
-    </div>
+    </section>
   );
 }
 
