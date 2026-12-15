@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./Dolar.css";
 import PanelDolar from "./PanelDolar";
 import DivisasMetales from "./DivisasMetales";
@@ -6,9 +6,16 @@ import GraficaDolar from "./GraficaDolar";
 import Alertas from "./Alertas";
 import Herramientas from "./Herramientas";
 import ConversorDivisas from "./ConversorDivisas";
+import Ajustes from "./Ajustes";
 
 function Dolar() {
   const [seccion, setSeccion] = useState("inicio");
+  const [tema, setTema] = useState(() => localStorage.getItem("dx-tema") || "light");
+
+  useEffect(() => {
+    localStorage.setItem("dx-tema", tema);
+    document.documentElement.setAttribute("data-theme", tema);
+  }, [tema]);
 
   return (
     <div className="dx-app">
@@ -43,6 +50,13 @@ function Dolar() {
           >
             Conversor
           </button>
+          <button
+            type="button"
+            className={`dx-tab ${seccion === "ajustes" ? "dx-tab-on" : ""}`}
+            onClick={() => setSeccion("ajustes")}
+          >
+            Ajustes
+          </button>
         </nav>
       </header>
 
@@ -57,6 +71,7 @@ function Dolar() {
         )}
         {seccion === "calculadora" && <Herramientas />}
         {seccion === "conversor" && <ConversorDivisas />}
+        {seccion === "ajustes" && <Ajustes tema={tema} setTema={setTema} />}
       </main>
 
       <footer className="dx-footer">
